@@ -1,20 +1,25 @@
 ﻿
-//Opcion --name
 using System.CommandLine;
 
-var rootCommand = new RootCommand("Un programa de ejemplo que saluda a una persona.");
+var nameOption = new Option<string>(name: "--name")
+{
+    Description = "El nombre de la persona a saludar."
+};
 
-var nameOption = new Option<string>("--name",["El nombre de la persona a saludar."]);
-
-var saludarCommand = new Command("saludar", "Saludar a una Persona")
+var saludarCommand = new Command("saludar", "Saluda a alguien")
 {
     nameOption
 };
 
-saludarCommand.SetAction((parseResult) =>
+saludarCommand.SetAction(async (parseResult, cancellationToken) =>
 {
-    var name = parseResult.GetValue(nameOption);
-    Console.WriteLine($"Hola {name}");
+    var name = parseResult.GetValue(nameOption) ?? "Mundo";
+    Console.WriteLine($"Hola, {name}! 👋");
 });
 
-return rootCommand.Parse(args).Invoke();
+var rootCommand = new RootCommand("CLI PARA SALUDAR PERSONAS")
+{
+    saludarCommand
+};
+
+return await rootCommand.Parse(args).InvokeAsync();

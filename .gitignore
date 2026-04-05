@@ -1,0 +1,76 @@
+# Archivos de build
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# VS Code
+.vscode/
+
+# Archivos temporales
+*.log
+*.tmp
+*.temp
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de paquetes
+*.nupkg
+*.snupkg
+
+# Publicación
+publish/
+out/
+
+# Archivos generados
+Generated_Code/
+
+# Entity Framework
+Migrations/*.Designer.cs
+Migrations/*.resx
+
+# Secrets (muy importante)
+appsettings.Development.json
+secrets.json
+
+# Certificados
+*.pfx
+*.key
+
+# Coverage / testing
+coverage/
+*.coverage
+*.coveragexml
+TestResults/
+
+# Archivos de docker (opcional si no usas)
+docker-compose.override.yml
+
+# Archivos de logs
+logs/
+*.log
+
+# Archivos de sistema de paquetes
+node_modules/
+
+# Archivos de CLI tools locales
+.dotnet-tools.json
+
+# Resharper
+_ReSharper*/
+*.DotSettings.user
+
+# Archivos de caché
+*.cache
+*.g.cs
