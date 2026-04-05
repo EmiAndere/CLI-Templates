@@ -11,15 +11,27 @@ var saludarCommand = new Command("saludar", "Saluda a alguien")
     nameOption
 };
 
+var despedirseCommand = new Command("despedirse", "Despedirse de alguien")
+{
+    nameOption
+};
+
 saludarCommand.SetAction(async (parseResult, cancellationToken) =>
 {
     var name = parseResult.GetValue(nameOption) ?? "Mundo";
     Console.WriteLine($"Hola, {name}! 👋");
 });
 
-var rootCommand = new RootCommand("CLI PARA SALUDAR PERSONAS")
+despedirseCommand.SetAction(async (parseResult, cancellationToken) =>
 {
-    saludarCommand
+    var name = parseResult.GetValue(nameOption) ?? "Mundo";
+    Console.WriteLine($"Hasta luego, {name}! 👋");
+});
+
+var rootCommand = new RootCommand("CLI PARA SALUDAR O DESPEDIRSE DE PERSONAS")
+{
+    saludarCommand,
+    despedirseCommand
 };
 
 return await rootCommand.Parse(args).InvokeAsync();
