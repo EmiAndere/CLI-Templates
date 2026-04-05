@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "NJy02CI7Q8E=",
+  "success": true,
+  "projectFilePath": "D:\\Proyectos\\CLI-Templates\\CLI-Templates.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Emilio\\.nuget\\packages\\system.commandline\\2.0.5\\system.commandline.2.0.5.nupkg.sha512"
+  ],
+  "logs": []
+}
