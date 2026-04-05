@@ -6,11 +6,13 @@ var nameOption = new Option<string>(name: "--name")
     Description = "El nombre de la persona a saludar."
 };
 
+//COMANDO PARA SALUDAR
 var saludarCommand = new Command("saludar", "Saluda a alguien")
 {
     nameOption
 };
 
+//COMANDO PARA DESPEDIRSE
 var despedirseCommand = new Command("despedirse", "Despedirse de alguien")
 {
     nameOption
